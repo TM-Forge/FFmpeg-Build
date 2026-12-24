@@ -14,11 +14,9 @@ if [[ -f "$CONFIG_FILE" ]]; then
   source "$CONFIG_FILE"
 fi
 FFMPEG_TAG="${FFMPEG_TAG:?FFMPEG_TAG is required in ffmpeg-build.conf}"
-FFMPEG_COMMIT="${FFMPEG_COMMIT:-74e4393595cf2b5857f0da925c4e0dd74ea306e5}"
 LIBDRM_VERSION="${LIBDRM_VERSION:-2.4.134}"
 LIBDRM_TAG="${LIBDRM_TAG:-libdrm-$LIBDRM_VERSION}"
-LIBVA_VERSION="${LIBVA_VERSION:-2.24.1}"
-LIBVA_COMMIT="${LIBVA_COMMIT:-710eb465c6277ee2cac3e6948767b01eebe7e77a}"
+LIBVA_VERSION="${LIBVA_VERSION:?LIBVA_VERSION is required in ffmpeg-build.conf}"
 
 log() { printf 'build-ffmpeg: %s\n' "$*" >&2; }
 die() { printf 'build-ffmpeg: %s\n' "$*" >&2; exit 1; }
@@ -82,6 +80,7 @@ LIBVA_SRC="$ROOT/libva-src-$LIBVA_VERSION"
 LIBVA_BUILD="$ROOT/libva-build-$LIBVA_VERSION"
 LIBVA_STAGE="$ROOT/libva-stage-$LIBVA_VERSION"
 clone_tag https://github.com/intel/libva.git "$LIBVA_VERSION" "$LIBVA_SRC"
+LIBVA_COMMIT="$(git -C "$LIBVA_SRC" rev-parse HEAD)"
 log "building libva $LIBVA_VERSION"
 rm -rf -- "$LIBVA_BUILD" "$LIBVA_STAGE"
 PKG_CONFIG_PATH="$LIBDRM_SDK/usr/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" \
@@ -118,6 +117,7 @@ done
 FFMPEG_SRC="$ROOT/ffmpeg-src-$FFMPEG_TAG"
 FFMPEG_PAYLOAD="$ROOT/ffmpeg-payload-$FFMPEG_TAG"
 clone_tag https://github.com/FFmpeg/FFmpeg.git "$FFMPEG_TAG" "$FFMPEG_SRC"
+FFMPEG_COMMIT="$(git -C "$FFMPEG_SRC" rev-parse HEAD)"
 log "building FFmpeg $FFMPEG_TAG"
 rm -rf -- "$FFMPEG_PAYLOAD"
 mkdir -p "$FFMPEG_PAYLOAD"

@@ -11,7 +11,7 @@ repo สำหรับ build FFmpeg n9.1 + libva 2.24.1 + libdrm 2.4.134 สำ
 
 ## การตั้งค่าเวอร์ชัน
 
-แก้ `ffmpeg-build.conf` เพื่อเปลี่ยนเวอร์ชันที่ build (`FFMPEG_TAG`, `FFMPEG_COMMIT`, `LIBVA_VERSION`, `LIBVA_COMMIT`, `LIBDRM_VERSION`)
+แก้ `ffmpeg-build.conf` เพื่อเปลี่ยนเวอร์ชันที่ build (`FFMPEG_TAG`, `LIBVA_VERSION`, `LIBDRM_VERSION`) โดย commit ของ source จะถูกอ่านจาก git tag ที่ checkout จริงอัตโนมัติ
 
 ## การ build
 
