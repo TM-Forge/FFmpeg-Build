@@ -15,7 +15,7 @@ repo สำหรับ build FFmpeg n9.1 + libva 2.24.1 + libdrm 2.4.134 สำ
 
 ## การ build
 
-ใช้ workflow `.github/workflows/build-release.yml` บน `ubuntu-24.04` ผ่าน `workflow_dispatch` หรือ push tag `v*`
+ใช้ workflow `.github/workflows/build-release.yml` บน `ubuntu-24.04` ผ่าน `workflow_dispatch` (สั่ง build เอง)
 
 ## สัญญาอนุญาต
 
