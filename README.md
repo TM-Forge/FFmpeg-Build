@@ -1,0 +1,18 @@
+# FFmpeg-Build
+
+repo สำหรับ build FFmpeg n9.1 + libva 2.24.1 + libdrm 2.4.134 สำหรับ TMOS/TM-Forge บน GitHub Actions เท่านั้น
+
+## asset ของ release
+
+- `ffmpeg-linux-x64-n9.1.tar.gz`
+- `ffmpeg-linux-x64-n9.1.tar.gz.sha256`
+
+ภายในมี `sdk/`, `bin/`, `libva/` สำหรับให้แอปที่ต้องใช้ เช่น TMB-Linux และ TMS-Linux ดึงไปประกอบ runtime
+
+## การ build
+
+ใช้ workflow `.github/workflows/build-release.yml` บน `ubuntu-24.04` ผ่าน `workflow_dispatch` หรือ push tag `v*`
+
+## สัญญาอนุญาต
+
+GPL-3.0-or-later ดูรายละเอียดได้ที่ [LICENSE](LICENSE)
