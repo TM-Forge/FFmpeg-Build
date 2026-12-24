@@ -92,6 +92,17 @@ PKG_CONFIG_PATH="$LIBDRM_SDK/usr/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_
 "$NINJA_BIN" -C "$LIBVA_BUILD" -j"$JOBS"
 DESTDIR="$LIBVA_STAGE" meson install -C "$LIBVA_BUILD"
 
+LIBVA_PAYLOAD="$ROOT/libva-payload-$LIBVA_VERSION"
+rm -rf -- "$LIBVA_PAYLOAD"
+mkdir -p "$LIBVA_PAYLOAD/usr/lib64"
+for library in libva.so.2 libva-drm.so.2; do
+  compgen -G "$LIBVA_STAGE/usr/lib64/$library*" >/dev/null || die "libva build is missing $library"
+  for item in "$LIBVA_STAGE/usr/lib64/$library"*; do
+    [[ -e $item || -L $item ]] && cp -a -- "$item" "$LIBVA_PAYLOAD/usr/lib64/"
+  done
+done
+cp -a "$LIBDRM_PAYLOAD/usr/lib64"/libdrm*.so* "$LIBVA_PAYLOAD/usr/lib64/"
+
 LIBVA_SDK="$ROOT/libva-sdk-$LIBVA_VERSION"
 rm -rf -- "$LIBVA_SDK"
 mkdir -p "$LIBVA_SDK/usr/include" "$LIBVA_SDK/usr/lib64/pkgconfig"
