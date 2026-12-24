@@ -8,7 +8,12 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 ROOT="${TMOS_BUILD_ROOT:-${RUNNER_TEMP:-/tmp}/tmforge-ffmpeg-build}"
 JOBS="${JOBS:-$(nproc)}"
 
-FFMPEG_TAG="${FFMPEG_TAG:-n9.1}"
+CONFIG_FILE="${BUILD_CONFIG:-$REPO_ROOT/ffmpeg-build.conf}"
+if [[ -f "$CONFIG_FILE" ]]; then
+  # shellcheck disable=SC1090
+  source "$CONFIG_FILE"
+fi
+FFMPEG_TAG="${FFMPEG_TAG:?FFMPEG_TAG is required in ffmpeg-build.conf}"
 FFMPEG_COMMIT="${FFMPEG_COMMIT:-74e4393595cf2b5857f0da925c4e0dd74ea306e5}"
 LIBDRM_VERSION="${LIBDRM_VERSION:-2.4.134}"
 LIBDRM_TAG="${LIBDRM_TAG:-libdrm-$LIBDRM_VERSION}"

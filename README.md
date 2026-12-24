@@ -9,6 +9,10 @@ repo สำหรับ build FFmpeg n9.1 + libva 2.24.1 + libdrm 2.4.134 สำ
 
 ภายในมี `sdk/`, `bin/`, `libva/` สำหรับให้แอปที่ต้องใช้ เช่น TMB-Linux และ TMS-Linux ดึงไปประกอบ runtime
 
+## การตั้งค่าเวอร์ชัน
+
+แก้ `ffmpeg-build.conf` เพื่อเปลี่ยนเวอร์ชันที่ build (`FFMPEG_TAG`, `FFMPEG_COMMIT`, `LIBVA_VERSION`, `LIBVA_COMMIT`, `LIBDRM_VERSION`)
+
 ## การ build
 
 ใช้ workflow `.github/workflows/build-release.yml` บน `ubuntu-24.04` ผ่าน `workflow_dispatch` หรือ push tag `v*`

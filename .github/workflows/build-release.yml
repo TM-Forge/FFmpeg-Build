@@ -36,9 +36,11 @@ jobs:
 
       - name: Read release version
         run: |
-          VERSION="$(tr -d '[:space:]' < APP_VERSION)"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "RELEASE_TAG=v$VERSION" >> "$GITHUB_ENV"
+          set -euo pipefail
+          source ffmpeg-build.conf
+          [[ -n "${FFMPEG_TAG:-}" ]] || { echo 'FFMPEG_TAG missing in ffmpeg-build.conf' >&2; exit 1; }
+          echo "VERSION=$FFMPEG_TAG" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=$FFMPEG_TAG" >> "$GITHUB_ENV"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
