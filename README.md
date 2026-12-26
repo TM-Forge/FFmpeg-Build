@@ -11,11 +11,11 @@ repo สำหรับ build FFmpeg n9.1 + libva 2.24.1 + libdrm 2.4.134 สำ
 
 ## การตั้งค่าเวอร์ชัน
 
-แก้ `ffmpeg-build.conf` เพื่อเปลี่ยนเวอร์ชันที่ build (`FFMPEG_TAG`, `LIBVA_VERSION`, `LIBDRM_VERSION`) โดย commit ของ source จะถูกอ่านจาก git tag ที่ checkout จริงอัตโนมัติ
+แก้ `ffmpeg-build.conf` เพื่อเปลี่ยนเวอร์ชันที่ build (`FEDORA_RELEASE`, `FFMPEG_TAG`, `LIBVA_VERSION`, `LIBDRM_VERSION`) โดย commit ของ source จะถูกอ่านจาก git tag ที่ checkout จริงอัตโนมัติ
 
 ## การ build
 
-ใช้ workflow `.github/workflows/build-release.yml` บน `ubuntu-24.04` ผ่าน `workflow_dispatch` (สั่ง build เอง)
+ใช้ workflow `.github/workflows/build-release.yml` ผ่าน `workflow_dispatch` โดย build ภายใน Fedora container (`fedora:${FEDORA_RELEASE}`) บน GitHub-hosted runner
 
 ## สัญญาอนุญาต
 

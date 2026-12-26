@@ -10,26 +10,30 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    env:
-      TMOS_CLI_SESSION: '1'
     steps:
       - name: Checkout FFmpeg-Build
         uses: actions/checkout@v4
 
-      - name: Install build dependencies
+      - name: Build FFmpeg + libva + libdrm in Fedora
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            git curl ca-certificates build-essential pkg-config nasm meson ninja-build \
-            python3 python3-pip libssl-dev libva-dev libdrm-dev \
-            libsdl2-dev libfreetype-dev libharfbuzz-dev zlib1g-dev libmp3lame-dev
-
-      - name: Build FFmpeg + libva + libdrm package
-        env:
-          NINJA: /usr/bin/ninja
-        run: |
-          chmod +x scripts/*.sh
-          scripts/build-ffmpeg.sh dist
+          set -euo pipefail
+          source ffmpeg-build.conf
+          [[ -n "${FEDORA_RELEASE:-}" ]] || { echo 'FEDORA_RELEASE missing in ffmpeg-build.conf' >&2; exit 1; }
+          docker run --rm \
+            -e FEDORA_RELEASE="$FEDORA_RELEASE" \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            "fedora:${FEDORA_RELEASE}" \
+            bash -euxo pipefail -c '
+              dnf install -y --setopt=install_weak_deps=False \
+                git curl ca-certificates make gcc gcc-c++ meson ninja-build \
+                pkgconf-pkg-config python3 nasm \
+                openssl-devel libdrm-devel libva-devel \
+                freetype-devel harfbuzz-devel zlib-ng-compat-devel \
+                lame-devel sdl2-compat-devel
+              scripts/build-ffmpeg.sh dist
+              chown -R "$(stat -c %u:%g /workspace)" dist
+            '
 
       - name: Read release version
         run: |
